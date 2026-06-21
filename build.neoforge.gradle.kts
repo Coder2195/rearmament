@@ -9,6 +9,8 @@ base.archivesName = "${modId}-neoforge"
 
 val requiredJava = JavaVersion.VERSION_25
 
+
+
 repositories {
 	/**
 	 * Restricts dependency search of the given [groups] to the [maven URL][url],
@@ -67,6 +69,10 @@ tasks {
 			val value: String = sc.properties[property]
 			inputs.property(key, value)
 			set(key, value)
+		}
+
+		sourceSets["main"].resources {
+			srcDir(rootProject.file("src/generated/resources"))
 		}
 
 		val props = buildMap {

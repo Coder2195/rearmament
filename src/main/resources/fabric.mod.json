@@ -16,7 +16,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-      "dev.coder2195.rearmament.RearmamentFabric"
+			"dev.coder2195.rearmament.RearmamentFabric"
 		]
 	},
 	"mixins": [
