@@ -13,18 +13,18 @@ import java.util.function.Function;
 import static dev.coder2195.rearmament.Rearmament.LOGGER;
 
 //? fabric {
-/*import net.minecraft.core.Registry;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-*///? } else {
-import static dev.coder2195.rearmament.Rearmament.MOD_ID;
+//? } else {
+/*import static dev.coder2195.rearmament.Rearmament.MOD_ID;
 
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
-//? }
+*///? }
 
 public interface RearmamentItems {
 	//? neoforge
-	DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
+	//DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
 
 	Holder<Item> LANDMINE = registerBlock(RearmamentBlockItemIds.LANDMINE, RearmamentBlocks.LANDMINE);
 
@@ -32,9 +32,9 @@ public interface RearmamentItems {
 		properties.setId(key);
 
 		//? fabric
-		//return Registry.registerForHolder(BuiltInRegistries.ITEM, key, itemFactory.apply(properties));
+		return Registry.registerForHolder(BuiltInRegistries.ITEM, key, itemFactory.apply(properties));
 		//? neoforge
-		return ITEMS.registerItem(key.identifier().getPath(), itemFactory, () -> properties);
+		//return ITEMS.registerItem(key.identifier().getPath(), itemFactory, () -> properties);
 	}
 
 	static Holder<Item> registerBlock(BlockItemId key, Holder<Block> block) {
@@ -46,9 +46,9 @@ public interface RearmamentItems {
 		properties.useBlockDescriptionPrefix().setId(itemKey);
 
 		//? fabric
-		//return register(itemKey, properties1 -> new BlockItem(block.value(), properties), properties);
+		return register(itemKey, properties1 -> new BlockItem(block.value(), properties), properties);
 		//? neoforge
-		return ITEMS.registerSimpleBlockItem(itemKey.identifier().getPath(), block::value, () -> properties);
+		//return ITEMS.registerSimpleBlockItem(itemKey.identifier().getPath(), block::value, () -> properties);
 	}
 
 

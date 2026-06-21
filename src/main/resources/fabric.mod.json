@@ -17,6 +17,9 @@
 	"entrypoints": {
 		"main": [
 			"dev.coder2195.rearmament.RearmamentFabric"
+		],
+		"fabric-datagen": [
+			"dev.coder2195.rearmament.RearmamentDatagen"
 		]
 	},
 	"mixins": [

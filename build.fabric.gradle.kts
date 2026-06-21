@@ -77,7 +77,7 @@ java {
 tasks {
 	processResources {
 		dependsOn(stonecutterGenerate)
-		
+
 		fun MutableMap<String, String>.register(key: String, property: String) {
 			val value: String = sc.properties[property]
 			inputs.property(key, value)
@@ -92,9 +92,6 @@ tasks {
 			register("description", "mod.description")
 		}
 
-		sourceSets["main"].resources {
-			srcDir(rootProject.file("src/generated/resources"))
-		}
 
 		filesMatching("fabric.mod.json") { expand(props) }
 
