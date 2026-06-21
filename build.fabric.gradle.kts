@@ -38,6 +38,8 @@ loom {
 		"build/processed.ct"
 	)
 
+	splitEnvironmentSourceSets()
+
 	decompilerOptions.named("vineflower") {
 		options.put("mark-corresponding-synthetics", "1")
 	}
@@ -57,7 +59,7 @@ loom {
 }
 
 fabricApi {
-	configureDataGeneration() {
+	configureDataGeneration {
 		client = true
 		outputDirectory = rootProject.file("src/generated/resources")
 	}
